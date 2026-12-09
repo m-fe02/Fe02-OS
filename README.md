@@ -46,6 +46,20 @@ sudo bootc switch ghcr.io/m-fe02/fe02-os:cosmic
 sudo bootc switch ghcr.io/m-fe02/fe02-os:cosmic-gaming
 ```
 
+## Flatpak
+
+The images use [Flathub](https://flathub.org) as their Flatpak remote, so
+`flatpak install` and the desktop app stores offer the full Flathub catalogue.
+
+Fedora's own Flatpaks are disabled. The `fedora` and `fedora-testing` remotes
+stay defined but disabled, so Flatpaks you already installed from them keep
+running, but they no longer receive updates. To opt back in:
+
+```bash
+flatpak remote-modify --enable fedora
+flatpak remote-modify --enable fedora-testing
+```
+
 ## Post-Installation Utilities
 
 After you have switched to a Fe02-OS image and rebooted, there are three utilities available to you: `fe02-sign`, `fe02-bootswitch`, and `fe02-update`.
