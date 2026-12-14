@@ -1,0 +1,16 @@
+#!/bin/bash
+# Reset the system Flatpak installation on first boot: remove every Flatpak
+# and delete Fedora's remotes.
+#
+# This has to run on the booted system, not during the image build: flatpak
+# operates on /var/lib/flatpak, which is only a working installation at runtime.
+set -euo pipefail
+
+# Remove every ref on the system (preinstalled apps and their runtimes).
+/usr/bin/flatpak uninstall --all -y
+
+# Delete Fedora's remotes so nothing can install from them again. --force
+# deletes them even if a ref skipped by --all (e.g. a pinned one) needs them.
+for remote in fedora fedora-testing; do
+    /usr/bin/flatpak remote-delete --force "${remote}" || true
+done

@@ -1,9 +1,10 @@
 #!/bin/bash
 # Replace Fedora's Flatpak remotes with Flathub.
 #
-# Based on Universal Blue's build_files/install.sh, which does the same for
-# their images: Flathub becomes the remote applications are installed from,
-# and the Fedora Flatpaks remotes are kept around but disabled.
+# Based on Universal Blue's build_files/install.sh: Flathub becomes the remote
+# applications are installed from. Unlike UB, the preinstalled Flatpaks and the
+# Fedora remotes are removed on first boot by
+# flatpak-add-flathub-repos.service -> /usr/libexec/fe02-reset-flatpaks.
 set -euo pipefail
 
 FLATHUB_REPO="/etc/flatpak/remotes.d/flathub.flatpakrepo"
