@@ -1,6 +1,6 @@
 [Unit]
 Description=Add Flathub and remove Fedora Flatpaks. This replaces a service included by Fedora that normally installs their repo.
-ConditionPathExists=!/var/lib/flatpak/.fe02-initialized
+ConditionPathExists=!/var/lib/flatpak/.fe02-flatpaks-reset
 Before=flatpak-system-helper.service
 
 [Service]
@@ -11,9 +11,9 @@ ExecStart=/usr/bin/flatpak remote-add --system --if-not-exists flathub /etc/flat
 # Fedora's filter applied, so clear it to expose the full catalogue. The "-"
 # prefix keeps the unit from failing when the remote does not exist.
 ExecStart=-/usr/bin/flatpak remote-modify --system --no-filter --enable flathub
-# Remove the preinstalled Flatpaks and delete the Fedora remotes.
-ExecStart=/usr/libexec/fe02-reset-flatpaks
-ExecStartPost=/usr/bin/touch /var/lib/flatpak/.fe02-initialized
+# Remove Flatpaks installed from the Fedora remotes and delete those remotes.
+ExecStart=/usr/libexec/fe02-remove-fedora-flatpaks
+ExecStartPost=/usr/bin/touch /var/lib/flatpak/.fe02-flatpaks-reset
 
 [Install]
 WantedBy=multi-user.target

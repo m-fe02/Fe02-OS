@@ -51,10 +51,10 @@ sudo bootc switch ghcr.io/m-fe02/fe02-os:cosmic-gaming
 The images use [Flathub](https://flathub.org) as their Flatpak remote, so
 `flatpak install` and the desktop app stores offer the full Flathub catalogue.
 
-On first boot the system Flatpak installation is reset: every preinstalled
-Flatpak and its runtime is uninstalled, and Fedora's `fedora` and
-`fedora-testing` remotes are deleted, leaving Flathub as the only remote. The
-reset runs once; later installs from Flathub are untouched.
+On first boot, any Flatpak installed from Fedora's `fedora` or `fedora-testing`
+remotes is uninstalled and both remotes are deleted, leaving Flathub as the
+only remote. Flatpaks installed from Flathub are not touched, and the cleanup
+runs only once.
 
 ## Post-Installation Utilities
 

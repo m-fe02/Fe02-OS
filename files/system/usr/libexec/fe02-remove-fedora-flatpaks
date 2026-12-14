@@ -1,0 +1,28 @@
+#!/bin/bash
+# Remove the Flatpaks installed from Fedora's remotes, then delete the remotes.
+#
+# Only applications whose origin is `fedora` or `fedora-testing` are removed;
+# anything installed from Flathub is left alone. This runs on the booted
+# system, not during the image build: flatpak operates on /var/lib/flatpak,
+# which is only a working installation at runtime.
+set -euo pipefail
+
+FLATPAK="/usr/bin/flatpak"
+
+mapfile -t fedora_apps < <(
+    "${FLATPAK}" list --system --app --columns=application,origin |
+        awk '$2 ~ /^(fedora|fedora-testing)$/ { print $1 }'
+)
+
+if [ "${#fedora_apps[@]}" -gt 0 ]; then
+    echo "Removing Fedora Flatpaks: ${fedora_apps[*]}"
+    "${FLATPAK}" uninstall --system -y "${fedora_apps[@]}"
+else
+    echo "No Fedora Flatpaks installed."
+fi
+
+# Delete Fedora's remotes so nothing can install from them again. --force
+# deletes them even if a ref skipped above (e.g. a pinned one) needs them.
+for remote in fedora fedora-testing; do
+    "${FLATPAK}" remote-delete --force "${remote}" || true
+done
